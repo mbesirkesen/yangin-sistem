@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malatya Orman Yangını Erken Uyarı Sistemi</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <header class="header">
+        <div class="header-left">
+            <div class="heartbeat-icon">💚</div>
+            <h1 class="header-title">Malatya Orman Yangını Erken Uyarı Sistemi</h1>
+        </div>
+        <div class="header-center">
+            <div class="status-indicator" id="overallStatus">
+                <div class="status-circle" id="statusCircle"></div>
+                <span class="status-text" id="statusText">Normal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="datetime" id="datetime"></div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar sidebar-left" id="leftSidebar">
+            <div class="sidebar-header">
+                <h2>Sensörler</h2>
+                <button class="collapse-btn" id="collapseLeft">‹</button>
+            </div>
+            <div class="sensor-list" id="sensorList">
+                <!-- Sensor items will be populated by JavaScript -->
+            </div>
+        </aside>
+
+        <!-- Map Area -->
+        <main class="map-container">
+            <div id="map"></div>
+            <!-- Sensor Popup (hidden by default) -->
+            <div class="sensor-popup" id="sensorPopup">
+                <button class="popup-close" id="closePopup">×</button>
+                <div class="popup-content">
+                    <h3 id="popupSensorId">Sensör ID</h3>
+                    <div class="popup-district" id="popupDistrict">İlçe</div>
+                    <div class="popup-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Sıcaklık</span>
+                            <span class="metric-value" id="popupTemp">--°C</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Nem</span>
+                            <span class="metric-value" id="popupHumidity">--%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Gaz Seviyesi</span>
+                            <span class="metric-value" id="popupGas">--</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Alev Tespiti</span>
+                            <span class="metric-value" id="popupFlame">Hayır</span>
+                        </div>
+                    </div>
+                    <div class="risk-gauge-container">
+                        <div class="risk-gauge-label">Risk Skoru</div>
+                        <div class="circular-gauge" id="popupRiskGauge">
+                            <svg class="gauge-svg" viewBox="0 0 120 120">
+                                <circle class="gauge-background" cx="60" cy="60" r="50"></circle>
+                                <circle class="gauge-progress" id="gaugeProgress" cx="60" cy="60" r="50"></circle>
+                                <text class="gauge-text" x="60" y="65" text-anchor="middle" id="gaugeText">0</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar sidebar-right" id="rightSidebar">
+            <div class="sidebar-header">
+                <h2>İstatistikler</h2>
+                <button class="collapse-btn" id="collapseRight">›</button>
+            </div>
+            
+            <!-- Province Averages -->
+            <section class="stats-section">
+                <h3 class="section-title">İl Ortalamaları</h3>
+                <div class="gauges-container">
+                    <div class="gauge-item">
+                        <div class="gauge-label">Sıcaklık</div>
+                        <div class="circular-gauge-small">
+                            <svg class="gauge-svg-small" viewBox="0 0 100 100">
+                                <circle class="gauge-background" cx="50" cy="50" r="40"></circle>
+                                <circle class="gauge-progress temp-gauge" cx="50" cy="50" r="40"></circle>
+                                <text class="gauge-text-small" x="50" y="55" text-anchor="middle" id="avgTempText">--°C</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="gauge-item">
+                        <div class="gauge-label">Nem</div>
+                        <div class="circular-gauge-small">
+                            <svg class="gauge-svg-small" viewBox="0 0 100 100">
+                                <circle class="gauge-background" cx="50" cy="50" r="40"></circle>
+                                <circle class="gauge-progress humidity-gauge" cx="50" cy="50" r="40"></circle>
+                                <text class="gauge-text-small" x="50" y="55" text-anchor="middle" id="avgHumidityText">--%</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="gauge-item">
+                        <div class="gauge-label">Gaz/CO</div>
+                        <div class="circular-gauge-small">
+                            <svg class="gauge-svg-small" viewBox="0 0 100 100">
+                                <circle class="gauge-background" cx="50" cy="50" r="40"></circle>
+                                <circle class="gauge-progress gas-gauge" cx="50" cy="50" r="40"></circle>
+                                <text class="gauge-text-small" x="50" y="55" text-anchor="middle" id="avgGasText">--</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="stats-section">
+                <h3 class="section-title">24 Saatlik Trend</h3>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Alerts Table -->
+            <section class="stats-section">
+                <h3 class="section-title">Son Uyarılar</h3>
+                <div class="alerts-container">
+                    <table class="alerts-table">
+                        <thead>
+                            <tr>
+                                <th>Zaman</th>
+                                <th>Sensör</th>
+                                <th>İlçe</th>
+                                <th>Risk</th>
+                                <th>Detay</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertsTableBody">
+                            <!-- Alerts will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- Bottom Footer Bar -->
+    <footer class="footer">
+        <div class="footer-left">
+            <span class="footer-stat">Aktif Sensör: <strong id="activeSensors">15/15</strong></span>
+            <span class="footer-stat">Ortalama Pil: <strong id="avgBattery">87%</strong></span>
+        </div>
+        <div class="footer-center">
+            <span class="footer-warning">Uyarı: <strong id="warningCount">2</strong></span>
+            <span class="footer-critical">Kritik: <strong id="criticalCount">0</strong></span>
+        </div>
+        <div class="footer-right">
+            <button class="emergency-btn" id="emergencyBtn">🚨 Acil Alarm Bildir</button>
+        </div>
+    </footer>
+
+    <!-- Mobile Tabs (hidden on desktop) -->
+    <div class="mobile-tabs">
+        <button class="mobile-tab active" data-tab="map">Harita</button>
+        <button class="mobile-tab" data-tab="sensors">Sensörler</button>
+        <button class="mobile-tab" data-tab="stats">İstatistikler</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

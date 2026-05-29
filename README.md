@@ -1,115 +1,135 @@
 # Malatya Orman Yangını Erken Uyarı Sistemi
 
-Professional, modern, dark-themed web dashboard for a real-time IoT-based forest fire early warning system exclusively for Malatya province, Turkey.
+Malatya ili için IoT tabanlı orman yangını erken uyarı sisteminin gerçek zamanlı izleme paneli. Karanlık temalı, modern ve tamamen duyarlı bir web arayüzü sunar.
 
-## Features
+> **Not:** Bu proje eğitim ve gösterim amaçlıdır. Sensör verileri simüle edilmektedir; gerçek bir IoT altyapısına bağlı değildir.
 
-- **Interactive Map**: High-resolution map of Malatya province showing all districts with strategic sensor placement
-- **Real-time Monitoring**: 15 IoT sensors monitoring temperature, humidity, gas levels, and flame detection
-- **Visual Indicators**: 
-  - Green circles for normal status
-  - Yellow triangles for warnings
-  - Red flame icons with pulsing animation for high risk/fire
-- **Sensor Details**: Click any sensor marker to view detailed metrics and risk score
-- **Province Averages**: Circular gauges showing overall temperature, humidity, and gas levels
-- **Trend Analysis**: 24-hour line charts for selected sensor data
-- **Alert System**: Real-time alerts table with risk level indicators
-- **Responsive Design**: Fully responsive with mobile-optimized layout
+## Canlı Demo
 
-## Technology Stack
+GitHub Pages etkinleştirildikten sonra demo adresi:
 
-- **HTML5**: Semantic structure
-- **CSS3**: Modern dark theme with animations
-- **JavaScript (ES6+)**: Interactive functionality
-- **Leaflet.js**: Interactive map library
-- **Chart.js**: Data visualization
-- **OpenStreetMap**: Map tiles
+**https://mbesirkesen.github.io/yangin-sistem/**
 
-## File Structure
+## Özellikler
+
+- **İnteraktif Harita** — Malatya ili haritası üzerinde ilçe bazlı sensör konumları
+- **Gerçek Zamanlı İzleme** — 15 IoT sensörü (sıcaklık, nem, gaz, alev tespiti)
+- **Görsel Göstergeler**
+  - Yeşil daire: normal durum
+  - Sarı üçgen: uyarı
+  - Kırmızı alev ikonu: yüksek risk / yangın
+- **Sensör Detayları** — Harita veya listeden tıklayarak metrik ve risk skoru görüntüleme
+- **İl Ortalamaları** — Sıcaklık, nem ve gaz seviyesi göstergeleri
+- **Trend Analizi** — Seçili sensör için 24 saatlik çizgi grafikleri
+- **Uyarı Sistemi** — Risk seviyesine göre anlık uyarı tablosu
+- **Duyarlı Tasarım** — Masaüstü, tablet ve mobil uyumlu arayüz
+
+## Teknoloji Yığını
+
+| Katman | Teknoloji |
+|--------|-----------|
+| Yapı | HTML5 |
+| Stil | CSS3 (karanlık tema, animasyonlar) |
+| Mantık | JavaScript (ES6+) |
+| Harita | [Leaflet.js](https://leafletjs.com/) |
+| Grafik | [Chart.js](https://www.chartjs.org/) |
+| Harita katmanı | [OpenStreetMap](https://www.openstreetmap.org/) |
+
+## Proje Yapısı
 
 ```
-├── index.html      # Main HTML structure
-├── styles.css      # Dark theme styling and responsive layout
-├── script.js       # Map initialization, sensor data, and interactivity
-└── README.md       # Documentation
+yangin-sistem/
+├── index.html              # Ana HTML yapısı
+├── styles.css              # Karanlık tema ve duyarlı düzen
+├── script.js               # Harita, sensör verisi ve etkileşim
+├── .github/workflows/      # GitHub Pages dağıtım iş akışı
+├── LICENSE                 # MIT lisansı
+└── README.md               # Dokümantasyon
 ```
 
-## Usage
+## Kurulum ve Çalıştırma
 
-1. Open `index.html` in a modern web browser
-2. The dashboard will automatically load with:
-   - Interactive map of Malatya province
-   - 15 sensor markers across different districts
-   - Real-time data updates every 5 seconds
-   - Live clock and date display
+Bu proje saf HTML/CSS/JS olduğu için herhangi bir derleme adımı gerekmez.
 
-## Key Districts Monitored
+### Yerel olarak
 
-- Akçadağ
-- Battalgazi
-- Yeşilyurt
-- Doğanşehir
-- Hekimhan
-- Darende
-- Yazıhan
-- Kuluncak
-- Arapgir
-- Arguvan
-- Pütürge
-- Kale
+1. Depoyu klonlayın:
 
-## Sensor Data
+```bash
+git clone https://github.com/mbesirkesen/yangin-sistem.git
+cd yangin-sistem
+```
 
-Each sensor monitors:
-- **Temperature** (°C): 15-40°C range
-- **Humidity** (%): 20-80% range
-- **Gas Level** (MQ-2): 50-600 range
-- **Flame Detection**: Boolean
-- **Risk Score**: 0-100 calculated from environmental factors
-- **Battery Level**: 0-100%
+2. `index.html` dosyasını tarayıcıda açın veya basit bir yerel sunucu kullanın:
 
-## Status Levels
+```bash
+# Python 3
+python3 -m http.server 8080
 
-- **Normal** (Green): Risk < 30%
-- **Warning** (Yellow): Risk 30-50%
-- **High Risk** (Orange): Risk 50-70%
-- **Fire** (Red): Risk > 70% or flame detected
+# Node.js (npx)
+npx serve .
+```
 
-## Responsive Breakpoints
+3. Tarayıcıda `http://localhost:8080` adresine gidin.
 
-- **Desktop**: Full layout with all sidebars visible
-- **Tablet** (≤1024px): Collapsible sidebars, mobile tabs
-- **Mobile** (≤768px): Stacked layout, simplified header/footer
+### GitHub Pages
 
-## Browser Support
+1. GitHub deposunda **Settings → Pages** bölümüne gidin.
+2. **Source** olarak **GitHub Actions** seçin.
+3. `main` dalına push yapıldığında `.github/workflows/pages.yml` otomatik olarak siteyi yayınlar.
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+## İzlenen İlçeler
 
-## Customization
+Akçadağ · Battalgazi · Yeşilyurt · Doğanşehir · Hekimhan · Darende · Yazıhan · Kuluncak · Arapgir · Arguvan · Pütürge · Kale
 
-### Changing Map Style
+## Sensör Verileri
 
-In `script.js`, you can switch between map tile providers:
+Her sensör şu metrikleri izler:
+
+| Metrik | Aralık |
+|--------|--------|
+| Sıcaklık | 15–40 °C |
+| Nem | %20–80 |
+| Gaz seviyesi (MQ-2) | 50–600 |
+| Alev tespiti | Evet / Hayır |
+| Risk skoru | 0–100 |
+| Pil seviyesi | %0–100 |
+
+## Risk Seviyeleri
+
+| Durum | Renk | Koşul |
+|-------|------|-------|
+| Normal | Yeşil | Risk < %30 |
+| Uyarı | Sarı | Risk %30–50 |
+| Yüksek Risk | Turuncu | Risk %50–70 |
+| Yangın | Kırmızı | Risk > %70 veya alev tespiti |
+
+## Tarayıcı Desteği
+
+Chrome, Firefox, Safari ve Edge'in güncel sürümleri desteklenir.
+
+## Özelleştirme
+
+### Harita teması
+
+`script.js` içinde harita katmanını değiştirebilirsiniz:
 
 ```javascript
-// Current: OpenStreetMap
+// Varsayılan: OpenStreetMap
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {...})
 
-// Alternative: Dark theme (uncomment in script.js)
+// Alternatif: Karanlık tema (script.js içinde yorum satırını kaldırın)
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {...})
 ```
 
-### Adding More Sensors
+### Yeni sensör ekleme
 
-Edit the `sensors` array in `script.js`:
+`script.js` dosyasındaki `sensors` dizisine yeni bir giriş ekleyin:
 
 ```javascript
 {
-    id: 'Sensör-District-XX',
-    district: 'District Name',
+    id: 'Sensör-Ilce-XX',
+    district: 'İlçe Adı',
     lat: 38.xxxx,
     lng: 38.xxxx,
     status: 'normal',
@@ -122,13 +142,19 @@ Edit the `sensors` array in `script.js`:
 }
 ```
 
-## License
+## Katkıda Bulunma
 
-This project is created for educational and demonstration purposes.
+1. Depoyu fork edin
+2. Yeni bir dal oluşturun (`git checkout -b ozellik/yeni-ozellik`)
+3. Değişikliklerinizi commit edin
+4. Dalınızı push edip Pull Request açın
 
-## Inspiration
+## Lisans
 
-- Global Forest Watch
-- NASA FIRMS Wildfire Dashboard
-- Modern GIS Monitoring Tools
+Bu proje [MIT Lisansı](LICENSE) altında yayınlanmaktadır.
 
+## İlham Kaynakları
+
+- [Global Forest Watch](https://www.globalforestwatch.org/)
+- [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/)
+- Modern GIS izleme araçları
